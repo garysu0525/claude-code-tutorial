@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 零基礎入門 ── 完整教學筆記</title>
+<meta name="description" content="根據柚智夫妻 X 雷蒙三十的 YouTube 教學影片整理，從安裝配置到 Vibe Coding 實戰，一步一步跟著操作上手 Claude Code。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg-card: #12121a;
+  --bg-card-hover: #181825;
+  --bg-code: #1a1a2e;
+  --border: #2a2a3e;
+  --border-accent: #3a3a5e;
+  --text: #e4e4ef;
+  --text-dim: #8888a0;
+  --text-muted: #5a5a72;
+  --accent: #c8a2ff;
+  --accent-dim: #9a6adb;
+  --accent-glow: rgba(200, 162, 255, 0.15);
+  --green: #7ae582;
+  --green-dim: rgba(122, 229, 130, 0.12);
+  --orange: #ffb86c;
+  --orange-dim: rgba(255, 184, 108, 0.12);
+  --red: #ff6b6b;
+  --blue: #6bc5ff;
+  --blue-dim: rgba(107, 197, 255, 0.12);
+  --yellow: #ffd93d;
+  --gradient-accent: linear-gradient(135deg, #c8a2ff 0%, #6bc5ff 100%);
+  --font-body: 'Noto Sans TC', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Menlo', monospace;
+  --font-display: 'Playfair Display', serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-dim); }
+
+/* ═══ HEADER ═══ */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.header-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-logo {
+  font-weight: 700; font-size: 15px;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+.header-nav { display: flex; gap: 6px; }
+.header-nav a {
+  color: var(--text-dim); text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  padding: 6px 14px; border-radius: 20px;
+  transition: all 0.2s;
+}
+.header-nav a:hover { color: var(--text); background: rgba(255,255,255,0.06); }
+.header-nav a.active { color: var(--accent); background: var(--accent-glow); }
+
+/* ═══ HERO ═══ */
+.hero {
+  padding: 140px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(200,162,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 20px;
+  background: var(--accent-glow); border: 1px solid rgba(200,162,255,0.2);
+  font-size: 13px; color: var(--accent); font-weight: 500;
+  margin-bottom: 28px;
+}
+.hero-badge span { font-size: 11px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+}
+.hero h1 .gradient {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero .subtitle {
+  font-size: 18px; color: var(--text-dim);
+  max-width: 640px; margin: 0 auto 36px;
+  line-height: 1.7;
+}
+.hero-meta {
+  display: flex; gap: 24px; justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px; color: var(--text-muted);
+}
+.hero-meta a { color: var(--accent-dim); text-decoration: none; }
+.hero-meta a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ═══ PART TABS ═══ */
+.part-tabs {
+  display: flex; justify-content: center; gap: 8px;
+  padding: 0 24px; margin: 0 auto 48px;
+  max-width: 600px;
+}
+.part-tab {
+  flex: 1; padding: 16px 20px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); cursor: pointer;
+  text-align: center; transition: all 0.25s;
+  font-weight: 500; font-size: 14px; color: var(--text-dim);
+}
+.part-tab:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+.part-tab.active {
+  border-color: var(--accent-dim); background: var(--accent-glow);
+  color: var(--accent);
+}
+.part-tab .tab-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.part-tab.active .tab-label { color: var(--accent-dim); }
+
+/* ═══ LAYOUT ═══ */
+.container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.part-content { display: none; }
+.part-content.active { display: block; }
+
+/* ═══ TOC ═══ */
+.toc-section { margin-bottom: 64px; }
+.toc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+.toc-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none; color: var(--text);
+  transition: all 0.2s;
+  font-size: 14px; line-height: 1.5;
+}
+.toc-item:hover {
+  border-color: var(--accent-dim); background: var(--bg-card-hover);
+  transform: translateY(-1px);
+}
+.toc-num {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--accent-dim); font-weight: 700;
+  background: var(--accent-glow);
+  min-width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 6px; flex-shrink: 0;
+}
+
+/* ═══ SECTIONS ═══ */
+.section {
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+
+.section-header {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px;
+}
+.section-num {
+  font-family: var(--font-mono); font-size: 13px;
+  font-weight: 700; color: var(--accent);
+  background: var(--accent-glow);
+  min-width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; flex-shrink: 0;
+  margin-top: 4px;
+}
+.section h2 {
+  font-size: 24px; font-weight: 700;
+  line-height: 1.4; letter-spacing: -0.01em;
+}
+.section-time {
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--text-muted); margin-top: 4px;
+}
+
+.section h3 {
+  font-size: 17px; font-weight: 700;
+  margin: 32px 0 14px; color: var(--text);
+  padding-left: 14px;
+  border-left: 3px solid var(--accent-dim);
+}
+.section h4 {
+  font-size: 15px; font-weight: 700;
+  margin: 24px 0 10px; color: var(--text-dim);
+}
+
+.section p { margin-bottom: 14px; color: var(--text); font-size: 15px; }
+
+.section ul, .section ol {
+  margin: 0 0 16px 0; padding-left: 22px;
+}
+.section li {
+  margin-bottom: 6px; font-size: 15px;
+  color: var(--text); line-height: 1.7;
+}
+.section li strong { color: var(--accent); font-weight: 600; }
+
+/* ═══ BLOCKQUOTE ═══ */
+.callout {
+  background: var(--accent-glow);
+  border-left: 3px solid var(--accent-dim);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 15px;
+  color: var(--text);
+}
+.callout.green { background: var(--green-dim); border-left-color: var(--green); }
+.callout.orange { background: var(--orange-dim); border-left-color: var(--orange); }
+.callout.blue { background: var(--blue-dim); border-left-color: var(--blue); }
+.callout strong { color: var(--accent); }
+.callout.green strong { color: var(--green); }
+.callout.orange strong { color: var(--orange); }
+.callout.blue strong { color: var(--blue); }
+
+/* ═══ CODE ═══ */
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin: 14px 0 20px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 13px; line-height: 1.7;
+  color: var(--text);
+  position: relative;
+}
+pre .comment { color: var(--text-muted); }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgba(200,162,255,0.1);
+  padding: 2px 7px; border-radius: 4px;
+  color: var(--accent);
+}
+pre code { background: none; padding: 0; color: var(--text); }
+
+.copy-btn {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted); cursor: pointer;
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 11px; font-family: var(--font-mono);
+  transition: all 0.2s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.12); color: var(--text); }
+
+/* ═══ TABLE ═══ */
+.table-wrap {
+  overflow-x: auto; margin: 14px 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 14px;
+}
+th {
+  text-align: left; padding: 12px 16px;
+  background: rgba(200,162,255,0.06);
+  color: var(--accent); font-weight: 600;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; white-space: nowrap;
+}
+td {
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(42,42,62,0.5);
+  color: var(--text); vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ═══ LINK CARD ═══ */
+.link-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none; color: var(--text);
+  transition: all 0.2s; margin: 12px 0;
+  font-size: 14px;
+}
+.link-card:hover { border-color: var(--accent-dim); transform: translateY(-1px); }
+.link-card .icon { font-size: 18px; flex-shrink: 0; }
+.link-card .label { font-weight: 500; }
+.link-card .url { font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+
+/* ═══ STEP INDICATOR ═══ */
+.steps { counter-reset: step; margin: 16px 0; }
+.step {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 20px 42px;
+  font-size: 15px;
+}
+.step::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 2px;
+  width: 28px; height: 28px;
+  background: var(--accent-glow); border: 1px solid var(--accent-dim);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 12px;
+  font-weight: 700; color: var(--accent);
+}
+.step::after {
+  content: '';
+  position: absolute; left: 13px; top: 34px; bottom: 0;
+  width: 1px; background: var(--border);
+}
+.step:last-child::after { display: none; }
+
+/* ═══ LEVEL CARDS ═══ */
+.level-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
+.level-card {
+  padding: 20px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all 0.2s;
+}
+.level-card:hover { border-color: var(--border-accent); }
+.level-card.highlight { border-color: var(--accent-dim); background: var(--accent-glow); }
+.level-card .level-tag {
+  font-family: var(--font-mono); font-size: 11px;
+  font-weight: 700; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 8px;
+}
+.level-card.highlight .level-tag { color: var(--accent); }
+.level-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; border: none; padding: 0; }
+.level-card p { font-size: 13px; color: var(--text-dim); margin: 0; }
+
+/* ═══ RESOURCE GRID ═══ */
+.resource-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px; margin: 16px 0;
+}
+.resource-card {
+  display: block; padding: 18px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  text-decoration: none; color: var(--text);
+  transition: all 0.2s;
+}
+.resource-card:hover { border-color: var(--accent-dim); transform: translateY(-2px); box-shadow: var(--shadow); }
+.resource-card .rc-num { font-family: var(--font-mono); font-size: 11px; color: var(--accent-dim); font-weight: 700; }
+.resource-card .rc-title { font-weight: 600; font-size: 14px; margin: 6px 0 4px; }
+.resource-card .rc-desc { font-size: 12px; color: var(--text-muted); }
+
+/* ═══ FOOTER ═══ */
+.site-footer {
+  margin-top: 80px; padding: 40px 24px;
+  border-top: 1px solid var(--border);
+  text-align: center; font-size: 13px; color: var(--text-muted);
+}
+.site-footer a { color: var(--accent-dim); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
+
+/* ═══ BACK TO TOP ═══ */
+.back-top {
+  position: fixed; bottom: 28px; right: 28px;
+  width: 42px; height: 42px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--text-dim);
+  transition: all 0.25s;
+  opacity: 0; pointer-events: none;
+  box-shadow: var(--shadow);
+}
+.back-top.show { opacity: 1; pointer-events: auto; }
+.back-top:hover { border-color: var(--accent-dim); color: var(--accent); transform: translateY(-2px); }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 640px) {
+  .header-nav { display: none; }
+  .hero { padding: 120px 20px 60px; }
+  .hero h1 { font-size: 32px; }
+  .hero .subtitle { font-size: 15px; }
+  .container { padding: 0 16px; }
+  .section h2 { font-size: 20px; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .level-cards { grid-template-columns: 1fr; }
+  .part-tabs { flex-direction: column; }
+  pre { font-size: 12px; padding: 14px; }
+  .resource-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ PRINT ═══ */
+@media print {
+  .site-header, .back-top, .part-tabs, .copy-btn { display: none !important; }
+  .hero { padding-top: 40px; }
+  .part-content { display: block !important; }
+  body { background: #fff; color: #111; }
+  .section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">Claude Code 零基礎入門</div>
+    <nav class="header-nav">
+      <a href="#part1" onclick="switchTab('part1')" class="active" id="nav-part1">上集：配置</a>
+      <a href="#part2" onclick="switchTab('part2')" id="nav-part2">下集：實戰</a>
+      <a href="#resources">資源</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge">
+    <span>📺</span> 影片教學筆記
+  </div>
+  <h1>
+    <span class="gradient">Claude Code</span><br>
+    零基礎入門
+  </h1>
+  <p class="subtitle">
+    根據「柚智夫妻 X 雷蒙三十」的 YouTube 教學影片整理，<br>
+    從安裝配置到 Vibe Coding 實戰，非工程師也能一步步跟著操作上手。
+  </p>
+  <div class="hero-meta">
+    <span>📺 影片來源：<a href="https://www.youtube.com/channel/UCKbRtDc_To60dKIvwqwYwwA" target="_blank">柚智夫妻 X 雷蒙三十</a></span>
+    <span>📅 2026/04/07</span>
+    <span>🔗 <a href="https://cc.lifehacker.tw/" target="_blank">cc.lifehacker.tw</a></span>
+  </div>
+</section>
+
+<!-- ═══ PART TABS ═══ -->
+<div class="part-tabs">
+  <div class="part-tab active" onclick="switchTab('part1')" id="tab-part1">
+    <div class="tab-label">上集</div>
+    完整配置教學
+  </div>
+  <div class="part-tab" onclick="switchTab('part2')" id="tab-part2">
+    <div class="tab-label">下集</div>
+    Vibe Coding 實戰
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- ═══ PART 1 ═══ -->
+<!-- ════════════════════════════════════════════ -->
+<div class="part-content active" id="part1">
+<div class="container">
+
+<!-- TOC -->
+<div class="toc-section">
+  <div class="toc-grid">
+    <a class="toc-item" href="#s1"><span class="toc-num">01</span>什麼是 Claude Code？不只是寫程式</a>
+    <a class="toc-item" href="#s2"><span class="toc-num">02</span>AI 三階段：Chat → Cowork → Code</a>
+    <a class="toc-item" href="#s3"><span class="toc-num">03</span>為什麼要學終端機？不要怕</a>
+    <a class="toc-item" href="#s4"><span class="toc-num">04</span>AI 時代的升級心態</a>
+    <a class="toc-item" href="#s5"><span class="toc-num">05</span>小心釣魚網站：認明 claude.ai</a>
+    <a class="toc-item" href="#s6"><span class="toc-num">06</span>AI 記憶搬家術</a>
+    <a class="toc-item" href="#s7"><span class="toc-num">07</span>終端機優化：No Flicker 模式</a>
+    <a class="toc-item" href="#s8"><span class="toc-num">08</span>建立專案資料夾</a>
+    <a class="toc-item" href="#s9"><span class="toc-num">09</span>嬰兒心態：不會就問 AI</a>
+    <a class="toc-item" href="#s10"><span class="toc-num">10</span>CC Alias 快捷指令</a>
+    <a class="toc-item" href="#s11"><span class="toc-num">11</span>外部編輯器設定</a>
+    <a class="toc-item" href="#s12"><span class="toc-num">12</span>權限模式：四種怎麼選？</a>
+    <a class="toc-item" href="#s13"><span class="toc-num">13</span>安全刪除防護三件套</a>
+    <a class="toc-item" href="#s14"><span class="toc-num">14</span>MCP 插件：給 AI 超能力</a>
+    <a class="toc-item" href="#s15"><span class="toc-num">15</span>CMUX 多視窗</a>
+    <a class="toc-item" href="#s16"><span class="toc-num">16</span>連接 Gmail / Calendar / Notion</a>
+    <a class="toc-item" href="#s17"><span class="toc-num">17</span>學習資源整理</a>
+  </div>
+</div>
+
+<!-- ═══ S1 ═══ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <div>
+      <h2>什麼是 Claude Code？不只是寫程式</h2>
+      <div class="section-time">⏱ 00:00 – 02:36</div>
+    </div>
+  </div>
+  <h3>核心觀念</h3>
+  <p>Claude Code 不只是一個寫程式的工具，它是一個「開發工具 for Everyone」，也是目前最強大的 AI 助理。影片中雷蒙強調：他自己不是工程師，他的太太也不是，但他們都能用 Claude Code 完成許多工作。</p>
+  <h3>影片中的實際案例</h3>
+  <ul>
+    <li><strong>雷小蒙 AI 分身</strong>：用 Claude Code 打造的 AI 數位分身，可以代替本人回答問題</li>
+    <li><strong>Discord 機器人</strong>：自動管理社群、回覆成員</li>
+    <li><strong>團隊 Dashboard 儀表板</strong>：整合 GA4、社群數據、營收指標的品牌總營運儀表板</li>
+  </ul>
+  <div class="callout green"><strong>💡 重點</strong>：這些全部都是「不用自己寫程式，用 AI 從零打造」的成果。</div>
+</div>
+
+<!-- ═══ S2 ═══ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <div>
+      <h2>AI 應用的三個階段：Chat → Cowork → Code</h2>
+      <div class="section-time">⏱ 05:04 – 08:09</div>
+    </div>
+  </div>
+  <div class="level-cards">
+    <div class="level-card">
+      <div class="level-tag">Level 1</div>
+      <h4>Claude 網頁版（Chat）</h4>
+      <p>你問，它答。回答完，你自己去做。對話問答、翻譯、寫文案。無法在你的電腦上執行動作。</p>
+    </div>
+    <div class="level-card">
+      <div class="level-tag">Level 2</div>
+      <h4>Claude Cowork</h4>
+      <p>住進你的桌面 App，幫你動手做事。可讀寫指定資料夾。限制在沙盒、無法跨專案。</p>
+    </div>
+    <div class="level-card highlight">
+      <div class="level-tag">Level 3 ← 本教學</div>
+      <h4>Claude Code</h4>
+      <p>直接住進你的電腦，跨多個 Git 專案、從零寫程式碼、24/7 背景運行、部署到雲端。</p>
+    </div>
+  </div>
+  <div class="callout"><strong>💡 重點</strong>：大多數人停在第一層。這個教學帶你直接進化到第三層。</div>
+</div>
+
+<!-- ═══ S3 ═══ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <div>
+      <h2>為什麼要學終端機？不要怕</h2>
+      <div class="section-time">⏱ 08:09 – 08:44</div>
+    </div>
+  </div>
+  <ul>
+    <li>終端機看起來可怕，但其實你只需要學會「跟 AI 說話」</li>
+    <li>Claude Code 的核心運作就是在終端機裡</li>
+    <li>你不需要記住任何指令，因為 AI 會幫你執行</li>
+    <li>把終端機想成「跟 AI 的聊天視窗」就好</li>
+  </ul>
+</div>
+
+<!-- ═══ S4 ═══ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <div>
+      <h2>AI 時代的升級心態</h2>
+      <div class="section-time">⏱ 08:44 – 10:19</div>
+    </div>
+  </div>
+  <div class="callout orange"><strong>「願意暫時變差，是突破的關鍵。」</strong></div>
+  <p>學新工具的時候，一開始效率一定會下降。這是正常的。不要因為前幾天覺得卡卡的就放棄。堅持過去，效率會飆升到你用舊工具永遠達不到的高度。</p>
+</div>
+
+<!-- ═══ S5 ═══ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <div>
+      <h2>小心釣魚網站：認明 claude.ai</h2>
+      <div class="section-time">⏱ 10:19 – 13:43</div>
+    </div>
+  </div>
+  <div class="callout orange"><strong>⚠️ 重要警告</strong>：Google 搜尋「Claude」時，前幾個結果可能是釣魚網站。</div>
+  <div class="steps">
+    <div class="step"><strong>認明官方網址</strong>：只認 <code>claude.ai</code></div>
+    <div class="step"><strong>不要點 Google 搜尋廣告連結</strong>：釣魚網站經常買廣告排在前面</div>
+    <div class="step"><strong>直接在瀏覽器網址列輸入</strong> <code>claude.ai</code></div>
+    <div class="step"><strong>訂閱 Claude Pro</strong>（$20 美元/月），包含 Claude Code 使用額度</div>
+  </div>
+</div>
+
+<!-- ═══ S6 ═══ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <div>
+      <h2>AI 記憶搬家術：從 ChatGPT / Gemini 搬到 Claude</h2>
+      <div class="section-time">⏱ 13:43 – 15:27</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">到 ChatGPT 的「Settings → Data controls → Export data」匯出你的資料</div>
+    <div class="step">到 Gemini 也做同樣的匯出</div>
+    <div class="step">將匯出的資料整理後，餵給 Claude，讓它了解你的背景、偏好、工作方式</div>
+    <div class="step">這樣 Claude 就能從第一天開始就「認識你」</div>
+  </div>
+</div>
+
+<!-- ═══ S7 ═══ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <div>
+      <h2>終端機優化：CMUX + No Flicker 模式</h2>
+      <div class="section-time">⏱ 15:27 – 16:58</div>
+    </div>
+  </div>
+  <h3>沒有設定 No Flicker 時的問題</h3>
+  <ul>
+    <li>想滾輪往上看剛剛的對話，畫面刷新了，內容不見了</li>
+    <li>AI 回覆一長串程式碼時，畫面一直跳一直閃</li>
+    <li>想用滑鼠選一段文字複製，選不到</li>
+    <li>聊天越聊越久，終端機變得越來越慢</li>
+  </ul>
+  <h3>設定之後你會得到</h3>
+  <ul>
+    <li>畫面穩定不閃爍 / 滾輪自由回看 / 滑鼠選取即複製</li>
+    <li>滑鼠點擊可操作 / 輸入框固定在底部 / 長對話不卡頓</li>
+  </ul>
+  <h3>安裝步驟</h3>
+  <p><strong>Step 1：確認你的 Shell</strong></p>
+  <pre><code>echo $SHELL
+<span class="comment"># /bin/zsh → 設定檔是 ~/.zshrc（Mac 2019 年後預設）</span>
+<span class="comment"># /bin/bash → 設定檔是 ~/.bashrc</span></code></pre>
+  <p><strong>Step 2：設定環境變數</strong></p>
+  <pre><code>export CLAUDE_CODE_NO_FLICKER=1</code></pre>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/01-terminal-setup.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 01 - Terminal Setup</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<!-- ═══ S8 ═══ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <div>
+      <h2>建立專案資料夾：不要在系統層級開 Claude Code</h2>
+      <div class="section-time">⏱ 16:58 – 18:00</div>
+    </div>
+  </div>
+  <p>Claude Code 會讀取你啟動位置的所有檔案。如果你在系統根目錄或家目錄開啟它，AI 就有權限存取所有東西。</p>
+  <pre><code><span class="comment"># ✅ 正確做法：建立專門的專案資料夾</span>
+mkdir -p ~/Projects/my-app
+cd ~/Projects/my-app
+claude
+
+<span class="comment"># ❌ 不要在家目錄或根目錄啟動</span>
+cd ~    <span class="comment"># 危險</span>
+cd /    <span class="comment"># 更危險</span></code></pre>
+</div>
+
+<!-- ═══ S9 ═══ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <div>
+      <h2>嬰兒心態：不會就問 AI</h2>
+      <div class="section-time">⏱ 18:00 – 18:57</div>
+    </div>
+  </div>
+  <ul>
+    <li>遇到不懂的東西，不要自己去 Google 搜尋、不要自己翻文件</li>
+    <li>直接問 AI，讓它幫你解決</li>
+    <li>Claude Code 本身就是你的教練，遇到錯誤直接把錯誤訊息貼給它</li>
+    <li>不要覺得問蠢問題丟臉，AI 不會笑你</li>
+  </ul>
+</div>
+
+<!-- ═══ S10 ═══ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <div>
+      <h2>CC Alias 快捷指令：一鍵進入專案 + No Flicker</h2>
+      <div class="section-time">⏱ 18:57 – 21:45</div>
+    </div>
+  </div>
+  <h3>方案 A：綁定專案目錄（推薦新手）</h3>
+  <pre><code>echo "alias cc='cd ~/你的專案路徑 && CLAUDE_CODE_NO_FLICKER=1 claude'" >> ~/.zshrc && source ~/.zshrc</code></pre>
+  <h3>方案 B：不綁目錄，純快速啟動</h3>
+  <pre><code>echo "alias cc='CLAUDE_CODE_NO_FLICKER=1 claude'" >> ~/.zshrc && source ~/.zshrc</code></pre>
+  <h3>搭配的快捷鍵</h3>
+  <div class="table-wrap"><table>
+    <tr><th>快捷鍵</th><th>功能</th></tr>
+    <tr><td><code>Ctrl+O</code> → <code>[</code></td><td>把完整對話匯出到終端機 scrollback，可 <code>Cmd+F</code> 搜尋</td></tr>
+    <tr><td><code>Ctrl+O</code> → <code>V</code></td><td>用編輯器打開完整對話</td></tr>
+    <tr><td><code>Ctrl+O</code> → <code>/</code></td><td>在對話中搜尋關鍵字</td></tr>
+  </table></div>
+</div>
+
+<!-- ═══ S11 ═══ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <div>
+      <h2>外部編輯器設定：長指令不再痛苦</h2>
+      <div class="section-time">⏱ 對應 Starter Kit 02</div>
+    </div>
+  </div>
+  <p>按 <code>Ctrl+G</code>，就會跳到你熟悉的編輯器來寫長指令。以 CotEditor（Mac 免費）為例：</p>
+  <div class="steps">
+    <div class="step"><strong>安裝 CotEditor</strong>：Mac App Store 搜尋「CotEditor」→ 免費下載</div>
+    <div class="step"><strong>安裝 cot CLI</strong>：CotEditor → Settings → General → Install <code>cot</code> command</div>
+    <div class="step"><strong>建立 Wrapper Script</strong></div>
+    <div class="step"><strong>設定 EDITOR 環境變數</strong></div>
+    <div class="step"><strong>驗證</strong>：啟動 Claude Code → 按 <code>Ctrl+G</code> → CotEditor 跳出 → 存檔關閉 → 內容填回</div>
+  </div>
+  <h3>其他編輯器選項</h3>
+  <div class="table-wrap"><table>
+    <tr><th>編輯器</th><th>設定</th><th>備註</th></tr>
+    <tr><td>VS Code</td><td><code>export EDITOR='code --wait'</code></td><td>功能完整，啟動較慢</td></tr>
+    <tr><td>Cursor</td><td><code>export EDITOR='cursor --wait'</code></td><td>AI 編輯器</td></tr>
+    <tr><td>Vim</td><td><code>export EDITOR='vim'</code></td><td>不需額外安裝，學習曲線高</td></tr>
+    <tr><td>Nano</td><td><code>export EDITOR='nano'</code></td><td>最簡單</td></tr>
+  </table></div>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/02-external-editor.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 02 - External Editor</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<!-- ═══ S12 ═══ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <div>
+      <h2>權限模式：四種模式怎麼選？</h2>
+      <div class="section-time">⏱ 21:45 – 24:12</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>模式</th><th>說明</th><th>適合誰</th></tr>
+    <tr><td><strong>Default</strong></td><td>每個動作都先問你，確認框很多</td><td>剛接觸、想觀察</td></tr>
+    <tr><td><strong>Accept Edits ⭐</strong></td><td>改檔案不問，跑指令會問</td><td>90% 的新手（推薦）</td></tr>
+    <tr><td><strong>Plan</strong></td><td>先畫計劃不動手，確認後才執行</td><td>做大改造</td></tr>
+    <tr><td><strong>Bypass</strong></td><td>什麼都不問直接執行</td><td>進階用戶</td></tr>
+  </table></div>
+  <div class="callout green"><strong>建議</strong>：先從 Accept Edits 開始。隨時可按 <code>Shift+Tab</code> 切換模式。遇到確認框選「Yes, and don't ask again」讓白名單慢慢長大。</div>
+</div>
+
+<!-- ═══ S13 ═══ -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <span class="section-num">13</span>
+    <div>
+      <h2>安全刪除防護：讓 rm 不再是永久再見</h2>
+      <div class="section-time">⏱ 24:12 – 31:19</div>
+    </div>
+  </div>
+  <h3>第一層：rm 改成移到垃圾桶</h3>
+  <pre><code>brew install trash
+
+<span class="comment"># 設定 alias</span>
+cat >> ~/.zshrc << 'EOF'
+alias rm='trash'
+alias rm!='/bin/rm'
+EOF
+source ~/.zshrc</code></pre>
+  <h3>第二層：危險指令黑名單</h3>
+  <p>把「一執行就回不來」的指令加進 deny list：</p>
+  <ul>
+    <li><strong>刪除類</strong>：各種 <code>rm -rf</code> 遞迴刪除</li>
+    <li><strong>權限提升</strong>：<code>sudo</code> 任何指令</li>
+    <li><strong>Git 毀壞類</strong>：<code>git reset --hard</code>、<code>git push --force</code></li>
+    <li><strong>系統關機</strong>：<code>shutdown</code>、<code>reboot</code></li>
+  </ul>
+  <h3>第三層：權限模式選擇</h3>
+  <p>結合上一節的四種權限模式。最簡單的方式是把 Starter Kit 03 丟給 Claude Code：</p>
+  <pre><code>照這份文件幫我設定 Claude Code 的安全三件套
+https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/03-safe-delete.md</code></pre>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/03-safe-delete.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 03 - Safe Delete</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<!-- ═══ S14–S17 (condensed) ═══ -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <span class="section-num">14</span>
+    <div>
+      <h2>MCP 插件：給 AI 超能力</h2>
+      <div class="section-time">⏱ 31:19 – 32:13</div>
+    </div>
+  </div>
+  <p>MCP（Model Context Protocol）是讓 AI 連接外部工具的協定。裝了 MCP 之後，Claude Code 可以讀你的 Email、抓網頁、操作瀏覽器、連接 Gmail / Calendar / Notion 等服務。</p>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/04-mcp-essentials.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 04 - MCP Essentials</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<div class="section" id="s15">
+  <div class="section-header">
+    <span class="section-num">15</span>
+    <div>
+      <h2>CMUX 多視窗：同時跑多個 AI 任務</h2>
+      <div class="section-time">⏱ 32:13 – 34:13</div>
+    </div>
+  </div>
+  <p>CMUX 讓你在終端機中開多個視窗，同時跑多個 Claude Code 對話。一個視窗寫程式、另一個做資料分析，多個 AI 任務並行。</p>
+</div>
+
+<div class="section" id="s16">
+  <div class="section-header">
+    <span class="section-num">16</span>
+    <div>
+      <h2>連接 Gmail / Calendar / Notion</h2>
+      <div class="section-time">⏱ 34:13+</div>
+    </div>
+  </div>
+  <p>透過 MCP 插件讓 Claude Code 讀取你的工具，實現自動建立每日早報、自動產生配圖、語錄產生器等。這些實戰案例在下集詳細示範。</p>
+</div>
+
+<div class="section" id="s17">
+  <div class="section-header">
+    <span class="section-num">17</span>
+    <div><h2>學習資源整理</h2></div>
+  </div>
+  <h3>Starter Kit 設定包總覽</h3>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/01-terminal-setup.md" target="_blank">
+      <div class="rc-num">SK-01</div><div class="rc-title">終端機優化</div><div class="rc-desc">滑鼠支援、減少閃爍、cc 快捷啟動</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/02-external-editor.md" target="_blank">
+      <div class="rc-num">SK-02</div><div class="rc-title">外部編輯器</div><div class="rc-desc">Ctrl+G 跳到編輯器寫長 Prompt</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/03-safe-delete.md" target="_blank">
+      <div class="rc-num">SK-03</div><div class="rc-title">防手殘三件套</div><div class="rc-desc">垃圾桶 + 黑名單 + 權限模式</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/04-mcp-essentials.md" target="_blank">
+      <div class="rc-num">SK-04</div><div class="rc-title">MCP 推薦清單</div><div class="rc-desc">讀信、抓網頁、操作瀏覽器</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/05-deploy-online.md" target="_blank">
+      <div class="rc-num">SK-05</div><div class="rc-title">線上部署懶人包</div><div class="rc-desc">Zeabur + Cloudflare 部署</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/06-statusline.md" target="_blank">
+      <div class="rc-num">SK-06</div><div class="rc-title">狀態列 Statusline</div><div class="rc-desc">模型、額度、Git 一眼看完</div>
+    </a>
+  </div>
+</div>
+
+</div><!-- /container -->
+</div><!-- /part1 -->
+
+<!-- ════════════════════════════════════════════ -->
+<!-- ═══ PART 2 ═══ -->
+<!-- ════════════════════════════════════════════ -->
+<div class="part-content" id="part2">
+<div class="container">
+
+<!-- TOC -->
+<div class="toc-section">
+  <div class="toc-grid">
+    <a class="toc-item" href="#s18"><span class="toc-num">18</span>連接 Gmail / Calendar / Notion</a>
+    <a class="toc-item" href="#s19"><span class="toc-num">19</span>終端機優化補充</a>
+    <a class="toc-item" href="#s20"><span class="toc-num">20</span>每日早報實作</a>
+    <a class="toc-item" href="#s21"><span class="toc-num">21</span>CC 觀念：像帶新人</a>
+    <a class="toc-item" href="#s22"><span class="toc-num">22</span>更新 CLAUDE.md</a>
+    <a class="toc-item" href="#s23"><span class="toc-num">23</span>開始 Vibe Coding</a>
+    <a class="toc-item" href="#s24"><span class="toc-num">24</span>什麼是 Skill？</a>
+    <a class="toc-item" href="#s25"><span class="toc-num">25</span>Skills Creator</a>
+    <a class="toc-item" href="#s26"><span class="toc-num">26</span>實戰：文章封面圖</a>
+    <a class="toc-item" href="#s27"><span class="toc-num">27</span>自動產生週報圖片</a>
+    <a class="toc-item" href="#s28"><span class="toc-num">28</span>Statusline 儀表板</a>
+    <a class="toc-item" href="#s29"><span class="toc-num">29</span>Brainstorm 引導開發</a>
+    <a class="toc-item" href="#s30"><span class="toc-num">30</span>實戰：報價合約產生器</a>
+    <a class="toc-item" href="#s31"><span class="toc-num">31</span>部署上線</a>
+    <a class="toc-item" href="#s32"><span class="toc-num">32</span>後記與下一步</a>
+  </div>
+</div>
+
+<!-- ═══ S18 ═══ -->
+<div class="section" id="s18">
+  <div class="section-header">
+    <span class="section-num">18</span>
+    <div>
+      <h2>連接 Gmail / Calendar / Notion：打造每日早報工作流</h2>
+      <div class="section-time">⏱ 00:00 – 01:04</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>工具</th><th>用途</th></tr>
+    <tr><td><strong>Gmail</strong></td><td>AI 讀取郵件、幫你分類和摘要</td></tr>
+    <tr><td><strong>Google Calendar</strong></td><td>AI 查看行事曆、知道你的安排</td></tr>
+    <tr><td><strong>Notion</strong></td><td>AI 讀寫你的 Notion 資料庫和筆記</td></tr>
+  </table></div>
+  <h3>推薦的四個 MCP 工具</h3>
+  <ul>
+    <li><strong>Firecrawl</strong> — 讓 AI 能讀懂任何網頁（貼網址就能摘要）</li>
+    <li><strong>Filesystem</strong> — 讓 AI 讀寫專案目錄以外的檔案</li>
+    <li><strong>Playwright</strong> — 讓 AI 能操作瀏覽器</li>
+    <li><strong>Google Workspace CLI</strong> — 串接 Gmail、行事曆、雲端硬碟</li>
+  </ul>
+  <h3>Firecrawl 安裝</h3>
+  <pre><code>claude mcp add firecrawl -- npx -y firecrawl-mcp --api-key YOUR_API_KEY</code></pre>
+  <h3>Filesystem 安裝</h3>
+  <pre><code>claude mcp add filesystem -- npx -y @anthropic-ai/mcp-filesystem \
+  --allow-dir ~/Desktop --allow-dir ~/Documents --allow-dir ~/Downloads</code></pre>
+  <h3>Playwright 安裝</h3>
+  <pre><code>npx -y playwright install chromium
+claude mcp add playwright -- npx -y @anthropic-ai/mcp-playwright</code></pre>
+  <div class="callout blue"><strong>📌 重要</strong>：每次新增 MCP 後都需要<strong>重啟 Claude Code</strong> 才會生效。可用 <code>/mcp</code> 查看已安裝的工具。</div>
+</div>
+
+<!-- ═══ S19-20 ═══ -->
+<div class="section" id="s19">
+  <div class="section-header">
+    <span class="section-num">19</span>
+    <div>
+      <h2>終端機優化補充：長文字不再被壓成一行</h2>
+      <div class="section-time">⏱ 01:04 – 02:19</div>
+    </div>
+  </div>
+  <p>在上集設定的 No Flicker 模式（<code>CLAUDE_CODE_NO_FLICKER=1</code>）中已經大部分解決。搭配外部編輯器（<code>Ctrl+G</code>）可以在編輯器中查看和編輯長文。</p>
+</div>
+
+<div class="section" id="s20">
+  <div class="section-header">
+    <span class="section-num">20</span>
+    <div>
+      <h2>每日早報實作：自動摘要昨日進度 + 今日待辦</h2>
+      <div class="section-time">⏱ 02:19 – 05:44</div>
+    </div>
+  </div>
+  <p>影片示範讓 Claude Code 自動產生每日早報：自動摘要昨天的工作進度（從 Notion 或 Calendar 讀取）、列出今天的待辦事項和行程、整合成格式化的早報。</p>
+  <div class="callout green"><strong>💡 Vibe Coding 的精髓</strong>：你不需要寫任何程式碼，只要用自然語言描述你要什麼結果，AI 會幫你完成所有技術細節。</div>
+</div>
+
+<!-- ═══ S21 ═══ -->
+<div class="section" id="s21">
+  <div class="section-header">
+    <span class="section-num">21</span>
+    <div>
+      <h2>CC 觀念：像帶新人一樣，初始設定最麻煩但只需一次</h2>
+      <div class="section-time">⏱ 02:33 – 05:44</div>
+    </div>
+  </div>
+  <div class="callout orange"><strong>核心比喻</strong>：Claude Code 就像你帶一個新進員工。第一天教他最花時間，但教完之後他就能自己幹活了。</div>
+  <div class="table-wrap"><table>
+    <tr><th>帶新人</th><th>Claude Code</th></tr>
+    <tr><td>告訴他公司規矩</td><td>設定 CLAUDE.md（你的偏好）</td></tr>
+    <tr><td>給他工具使用權限</td><td>安裝 MCP（Gmail、Calendar、Notion）</td></tr>
+    <tr><td>教他 SOP</td><td>建立 Skill（可重複使用的工作流）</td></tr>
+    <tr><td>他開始獨立做事</td><td>Vibe Coding（用自然語言下指令）</td></tr>
+  </table></div>
+</div>
+
+<!-- ═══ S22-23 ═══ -->
+<div class="section" id="s22">
+  <div class="section-header">
+    <span class="section-num">22</span>
+    <div>
+      <h2>檢查工具權限：更新 CLAUDE.md 記住你的武器庫</h2>
+      <div class="section-time">⏱ 05:44 – 07:06</div>
+    </div>
+  </div>
+  <p>CLAUDE.md 是你寫給 AI 的「個人說明書」。Claude Code 每次啟動都會讀這個檔案。安裝完 MCP 後，讓 AI 自己更新它：</p>
+  <pre><code>幫我檢查目前安裝了哪些 MCP 工具，然後更新 CLAUDE.md，把我的工具清單記錄下來</code></pre>
+</div>
+
+<div class="section" id="s23">
+  <div class="section-header">
+    <span class="section-num">23</span>
+    <div>
+      <h2>設定完成，開始 Vibe Coding</h2>
+      <div class="section-time">⏱ 07:06 – 08:27</div>
+    </div>
+  </div>
+  <div class="callout green"><strong>Vibe Coding</strong> = 用感覺（vibe）來寫程式。你不需要知道程式怎麼寫，只要用自然語言描述你想要的結果。上集的所有設定都是為了這一刻做準備。</div>
+</div>
+
+<!-- ═══ S24-25 ═══ -->
+<div class="section" id="s24">
+  <div class="section-header">
+    <span class="section-num">24</span>
+    <div>
+      <h2>什麼是 Skill？新同事的 SOP</h2>
+      <div class="section-time">⏱ 08:27 – 09:03</div>
+    </div>
+  </div>
+  <div class="callout"><strong>Skill 就是你寫給新同事的 SOP（標準作業流程）。</strong></div>
+  <ul>
+    <li>第一次你用自然語言描述流程</li>
+    <li>把這個流程存成一個 Skill（Markdown 檔案，存在 <code>.claude/skills/</code>）</li>
+    <li>以後只要用 <code>/skill-name</code> 一句話就能觸發整個流程</li>
+    <li>可以重複使用、跨對話使用、分享給其他人</li>
+  </ul>
+</div>
+
+<div class="section" id="s25">
+  <div class="section-header">
+    <span class="section-num">25</span>
+    <div>
+      <h2>Skills Creator：官方推薦的 Skill 建立工具</h2>
+      <div class="section-time">⏱ 09:03 – 10:00</div>
+    </div>
+  </div>
+  <p>Anthropic 官方推薦的 Skill 建立工具，引導你一步步建立自己的 Skill。使用範例：</p>
+  <pre><code>幫我建立一個 Skill，用來自動產生每日早報</code></pre>
+  <p>Claude Code 會問你一系列問題（早報要包含什麼、格式、資料來源），然後自動整理成完整的 Skill 檔案。</p>
+</div>
+
+<!-- ═══ S26 ═══ -->
+<div class="section" id="s26">
+  <div class="section-header">
+    <span class="section-num">26</span>
+    <div>
+      <h2>實戰練習一：自動產生文章封面圖</h2>
+      <div class="section-time">⏱ 10:00 – 12:00</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>傳統做法</th><th>Vibe Coding</th></tr>
+    <tr><td>打開 Figma 或 Canva</td><td>一句話對 Claude Code 說</td></tr>
+    <tr><td>手動調整文字、顏色、排版</td><td>AI 自動產生 HTML 圖片</td></tr>
+    <tr><td>每篇文章花 10-30 分鐘</td><td>幾秒鐘完成</td></tr>
+  </table></div>
+  <pre><code>看這張參考圖，幫我做一個文章封面圖產生器。
+標題是「Claude Code 零基礎入門」，
+風格要跟參考圖一樣，深色背景、白色大標題、品牌色點綴。
+輸出成 HTML 檔案。</code></pre>
+</div>
+
+<!-- ═══ S27 ═══ -->
+<div class="section" id="s27">
+  <div class="section-header">
+    <span class="section-num">27</span>
+    <div>
+      <h2>雷小蒙的工作報告 Skill：自動產生週報圖片</h2>
+      <div class="section-time">⏱ 12:00 – 15:08</div>
+    </div>
+  </div>
+  <p>自動讀取本週工作記錄 → 整理成視覺化週報 → 產生可分享圖片，一句 <code>/report</code> 就能觸發。體現了 Skill 的核心價值：<strong>重複性工作一鍵完成</strong>。</p>
+</div>
+
+<!-- ═══ S28 ═══ -->
+<div class="section" id="s28">
+  <div class="section-header">
+    <span class="section-num">28</span>
+    <div>
+      <h2>Statusline 客製化：打造你的終端機儀表板</h2>
+      <div class="section-time">⏱ 15:08 – 19:08</div>
+    </div>
+  </div>
+  <p>釘在終端機底部的資訊列，一眼看到：模型名稱、Context 進度條（綠→黃→橘→紅）、額度剩餘、Git 分支、增刪行數、最後訊息時間。</p>
+  <div class="table-wrap"><table>
+    <tr><th>版本</th><th>說明</th><th>適合</th></tr>
+    <tr><td><strong>雷蒙完整版</strong></td><td>兩行，全部 7 個欄位</td><td>重度使用者</td></tr>
+    <tr><td><strong>精簡版</strong></td><td>一行，模型 + 進度條 + Git</td><td>喜歡乾淨</td></tr>
+    <tr><td><strong>自訂版</strong></td><td>自己勾選欄位</td><td>知道自己要什麼</td></tr>
+  </table></div>
+  <pre><code>照這份文件幫我設定 Claude Code 的 Status Line
+https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/06-statusline.md</code></pre>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/06-statusline.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 06 - Statusline</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<!-- ═══ S29 ═══ -->
+<div class="section" id="s29">
+  <div class="section-header">
+    <span class="section-num">29</span>
+    <div>
+      <h2>Skill 推薦：Brainstorm 引導式開發</h2>
+      <div class="section-time">⏱ 19:08 – 20:26</div>
+    </div>
+  </div>
+  <p>讓 AI 在動手做事之前，先跟你一起想清楚。用 Plan Mode（按 <code>Shift+Tab</code>）：AI 列出計劃但不動手，你確認沒問題後再切回正常模式讓它執行。</p>
+  <div class="callout orange"><strong>重要原則</strong>：不要讓 AI 一開始就亂做。先想清楚再動手，是 Vibe Coding 最重要的原則之一。</div>
+</div>
+
+<!-- ═══ S30 ═══ -->
+<div class="section" id="s30">
+  <div class="section-header">
+    <span class="section-num">30</span>
+    <div>
+      <h2>實戰練習二：報價合約產生器（截圖 → 網頁工具，3 分鐘）</h2>
+      <div class="section-time">⏱ 20:26 – 26:28</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><strong>提供參考</strong>：準備一張你目前使用的報價單截圖</div>
+    <div class="step"><strong>對 Claude Code 下指令</strong>：描述你要的欄位和功能</div>
+    <div class="step"><strong>AI 自動產出</strong>：用 HTML + CSS + JS 做出完整的網頁工具（約 3 分鐘）</div>
+    <div class="step"><strong>本地測試</strong>：在瀏覽器中看到成品並測試</div>
+  </div>
+  <pre><code>看這張報價單的截圖，幫我做一個網頁版的報價單產生器。
+要有以下欄位：客戶名稱、項目列表（可新增多行）、單價、數量、小計。
+底部要有合計金額。可以輸出成 PDF 或列印。</code></pre>
+  <div class="callout green"><strong>💡 關鍵</strong>：不需要前端開發經驗。用截圖當「設計稿」，AI 會模仿排版和格式。3 分鐘完成一個原本可能需要找外包的工具。</div>
+</div>
+
+<!-- ═══ S31 ═══ -->
+<div class="section" id="s31">
+  <div class="section-header">
+    <span class="section-num">31</span>
+    <div>
+      <h2>部署上線：把本地工具變成公開網站</h2>
+      <div class="section-time">⏱ 26:28 – 28:33</div>
+    </div>
+  </div>
+  <div class="table-wrap"><table>
+    <tr><th>平台</th><th>特點</th></tr>
+    <tr><td><strong>Zeabur</strong></td><td>台灣團隊開發，中文支援好，操作簡單</td></tr>
+    <tr><td><strong>Cloudflare</strong></td><td>全球知名，免費方案額度大，速度快</td></tr>
+  </table></div>
+  <p>部署流程：本地做好的網頁工具 → 推到 GitHub → 部署平台自動拉取 → 產生公開網址。</p>
+  <a class="link-card" href="https://github.com/Raymondhou0917/claude-code-resources/blob/master/starter-kit/05-deploy-online.md" target="_blank">
+    <span class="icon">📎</span>
+    <div><div class="label">Starter Kit 05 - Deploy Online</div><div class="url">github.com/Raymondhou0917/claude-code-resources</div></div>
+  </a>
+</div>
+
+<!-- ═══ S32 ═══ -->
+<div class="section" id="s32">
+  <div class="section-header">
+    <span class="section-num">32</span>
+    <div><h2>後記與下一步</h2></div>
+  </div>
+  <h3 id="resources">完整學習流程回顧</h3>
+  <div class="table-wrap"><table>
+    <tr><th>步驟</th><th>上集</th><th>下集</th></tr>
+    <tr><td>1</td><td>認識 Claude Code</td><td>連接外部工具（MCP）</td></tr>
+    <tr><td>2</td><td>安裝與環境設定</td><td>建立 CLAUDE.md</td></tr>
+    <tr><td>3</td><td>終端機優化</td><td>認識 Skill 與 Vibe Coding</td></tr>
+    <tr><td>4</td><td>cc alias 快捷指令</td><td>實戰：封面圖產生器</td></tr>
+    <tr><td>5</td><td>外部編輯器設定</td><td>實戰：報價合約產生器</td></tr>
+    <tr><td>6</td><td>安全三件套</td><td>Statusline 儀表板</td></tr>
+    <tr><td>7</td><td>權限模式選擇</td><td>部署上線</td></tr>
+  </table></div>
+  <h3>所有學習資源</h3>
+  <div class="resource-grid">
+    <a class="resource-card" href="https://cc.lifehacker.tw/" target="_blank">
+      <div class="rc-num">🌐</div><div class="rc-title">Claude Code 學習資源站</div><div class="rc-desc">cc.lifehacker.tw</div>
+    </a>
+    <a class="resource-card" href="https://github.com/Raymondhou0917/claude-code-resources" target="_blank">
+      <div class="rc-num">📦</div><div class="rc-title">Starter Kit GitHub</div><div class="rc-desc">完整設定包原始碼</div>
+    </a>
+    <a class="resource-card" href="https://www.youtube.com/watch?v=xo7dE80ktu4" target="_blank">
+      <div class="rc-num">▶️</div><div class="rc-title">上集影片</div><div class="rc-desc">完整配置教學</div>
+    </a>
+    <a class="resource-card" href="https://www.youtube.com/watch?v=80kCvbsuniw" target="_blank">
+      <div class="rc-num">▶️</div><div class="rc-title">下集影片</div><div class="rc-desc">Vibe Coding 實戰</div>
+    </a>
+    <a class="resource-card" href="https://lifehacker.kit.com/ai-agent" target="_blank">
+      <div class="rc-num">📧</div><div class="rc-title">雷蒙 Newsletter</div><div class="rc-desc">每週 AI 實戰心得</div>
+    </a>
+    <a class="resource-card" href="https://code.claude.com/docs/en/overview" target="_blank">
+      <div class="rc-num">📖</div><div class="rc-title">Claude Code 官方文件</div><div class="rc-desc">code.claude.com</div>
+    </a>
+  </div>
+</div>
+
+</div><!-- /container -->
+</div><!-- /part2 -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <p>本文件根據<a href="https://www.youtube.com/@yuiraymond" target="_blank">柚智夫妻 X 雷蒙三十</a>的 YouTube 教學影片整理。所有內容皆來自影片與配套文件。</p>
+  <p style="margin-top:8px;">📺 <a href="https://www.youtube.com/watch?v=xo7dE80ktu4" target="_blank">上集</a> · <a href="https://www.youtube.com/watch?v=80kCvbsuniw" target="_blank">下集</a> · 🌐 <a href="https://cc.lifehacker.tw/" target="_blank">cc.lifehacker.tw</a></p>
+</footer>
+
+<!-- ═══ BACK TO TOP ═══ -->
+<div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+// Tab switching
+function switchTab(part) {
+  document.querySelectorAll('.part-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.part-tab').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.header-nav a').forEach(el => el.classList.remove('active'));
+  document.getElementById(part).classList.add('active');
+  document.getElementById('tab-' + part).classList.add('active');
+  document.getElementById('nav-' + part).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Back to top button
+window.addEventListener('scroll', () => {
+  document.querySelector('.back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// Copy button for code blocks
+document.querySelectorAll('pre').forEach(block => {
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'copy';
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(block.textContent.replace('copy','').trim());
+    btn.textContent = '✓';
+    setTimeout(() => btn.textContent = 'copy', 1500);
+  });
+  block.style.position = 'relative';
+  block.appendChild(btn);
+});
+
+// Handle hash links for cross-tab navigation
+document.querySelectorAll('a[href^="#s"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href').substring(1);
+    const num = parseInt(id.replace('s',''));
+    if (num >= 18) switchTab('part2');
+    else switchTab('part1');
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  });
+});
+</script>
+</body>
+</html>
